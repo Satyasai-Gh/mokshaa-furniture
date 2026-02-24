@@ -44,7 +44,7 @@ export default function Login() {
               <Input 
                 {...form.register("email")} 
                 type="email" 
-                placeholder="satyasainalam@gmail.com" 
+                placeholder="naniballa@gmail.com" 
                 className="bg-muted/50 border-0 h-12 px-4"
               />
               {form.formState.errors.email && (

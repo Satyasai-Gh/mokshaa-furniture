@@ -61,7 +61,10 @@ export default function Contact() {
                   </div>
                   <div>
                     <h4 className="font-bold text-foreground">Visit Us</h4>
-                    <p className="text-muted-foreground">123 Design Avenue<br/>New York, NY 10001</p>
+                    <p className="text-muted-foreground">
+                      1. Plot no 84/P, Opp Lakshyam School, Subhash Nagar, Jeedimetla, Hyderabad, Telangana, 500055<br/>
+                      2. Pentapadu near-Tadepalligudem, Andhra Pradesh, 534166
+                    </p>
                   </div>
                 </div>
                 
@@ -71,7 +74,7 @@ export default function Contact() {
                   </div>
                   <div>
                     <h4 className="font-bold text-foreground">Call Us</h4>
-                    <p className="text-muted-foreground">+1 (555) 123-4567<br/>Mon-Fri, 9am - 6pm EST</p>
+                    <p className="text-muted-foreground">9014343434<br/>Mon-Fri, 9am - 6pm</p>
                   </div>
                 </div>
 
@@ -81,7 +84,7 @@ export default function Contact() {
                   </div>
                   <div>
                     <h4 className="font-bold text-foreground">Email Us</h4>
-                    <p className="text-muted-foreground">hello@aurafurniture.com</p>
+                    <p className="text-muted-foreground">naniballa@gmail.com</p>
                   </div>
                 </div>
               </div>

@@ -10,7 +10,7 @@ import {
 export default function FAQ() {
   const faqs = [
     {
-      question: "What is MOKSHA's delivery area?",
+      question: "What is MOKSHAA's delivery area?",
       answer: "We currently offer white-glove delivery services to all major cities across India. For remote locations, please contact our support team to verify delivery availability."
     },
     {
@@ -41,7 +41,7 @@ export default function FAQ() {
       <main className="flex-1 py-20">
         <div className="container mx-auto px-4 md:px-8 max-w-3xl">
           <h1 className="font-display text-4xl md:text-5xl font-bold text-foreground mb-4 text-center">Frequently Asked Questions</h1>
-          <p className="text-muted-foreground text-center mb-12 text-lg">Everything you need to know about MOKSHA products and services.</p>
+          <p className="text-muted-foreground text-center mb-12 text-lg">Everything you need to know about MOKSHAA products and services.</p>
           
           <Accordion type="single" collapsible className="w-full">
             {faqs.map((faq, index) => (

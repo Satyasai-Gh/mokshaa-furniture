@@ -7,13 +7,13 @@ export default function About() {
       <Navbar />
       <main className="flex-1 py-20">
         <div className="container mx-auto px-4 md:px-8 max-w-4xl">
-          <h1 className="font-display text-4xl md:text-5xl font-bold text-foreground mb-8 text-center">About MOKSHA</h1>
+          <h1 className="font-display text-4xl md:text-5xl font-bold text-foreground mb-8 text-center">About MOKSHAA</h1>
           <div className="prose prose-lg max-w-none text-muted-foreground space-y-6">
             <p>
-              Welcome to MOKSHA, where we believe that furniture is not just about utility; it's about creating a sanctuary that reflects your personality and style. Founded with a passion for exceptional design and quality craftsmanship, we curate a collection that brings modern elegance into every home.
+              Welcome to MOKSHAA, where we believe that furniture is not just about utility; it's about creating a sanctuary that reflects your personality and style. Founded with a passion for exceptional design and quality craftsmanship, we curate a collection that brings modern elegance into every home.
             </p>
             <p>
-              Our philosophy is rooted in the idea of "Moksha"—a sense of liberation and peace within your own living space. We achieve this by offering pieces that are not only beautiful but also built to last, using premium materials and sustainable practices.
+              Our philosophy is rooted in the idea of "Mokshaa"—a sense of liberation and peace within your own living space. We achieve this by offering pieces that are not only beautiful but also built to last, using premium materials and sustainable practices.
             </p>
             <p>
               From our handcrafted sofas to our minimalist dining tables, every item in our collection is selected with an uncompromising eye for detail. We work closely with talented designers and artisans to ensure that each piece meets our high standards of comfort, durability, and aesthetic appeal.
