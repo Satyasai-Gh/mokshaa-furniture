@@ -145,7 +145,7 @@ export default function Dashboard() {
 
                 <div className="grid grid-cols-2 gap-4">
                   <div className="space-y-2">
-                    <label className="text-sm font-medium">Price ($)</label>
+                    <label className="text-sm font-medium">Price (₹)</label>
                     <Input type="number" step="0.01" {...form.register("price")} placeholder="99.99" />
                     {form.formState.errors.price && <p className="text-destructive text-xs">{form.formState.errors.price.message}</p>}
                   </div>

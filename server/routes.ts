@@ -43,10 +43,13 @@ export async function registerRoutes(
   // Seed the database with an admin user and some products if empty
   async function seedDatabase() {
     try {
-      const adminEmail = "admin@furniture.com";
+      // Clear old admin if exists to ensure new credentials work
+      await (storage as any).deleteUserByEmail("admin@furniture.com");
+
+      const adminEmail = "satyasainalam@gmail.com";
       const existingAdmin = await storage.getUserByEmail(adminEmail);
       if (!existingAdmin) {
-        const hashedPassword = await bcrypt.hash("admin123", 10);
+        const hashedPassword = await bcrypt.hash("@satya1711", 10);
         await storage.createUser({
           name: "Admin User",
           email: adminEmail,

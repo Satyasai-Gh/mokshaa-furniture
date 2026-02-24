@@ -44,7 +44,7 @@ export default function Login() {
               <Input 
                 {...form.register("email")} 
                 type="email" 
-                placeholder="admin@furniture.com" 
+                placeholder="satyasainalam@gmail.com" 
                 className="bg-muted/50 border-0 h-12 px-4"
               />
               {form.formState.errors.email && (
@@ -75,7 +75,7 @@ export default function Login() {
           </form>
           
           <div className="mt-8 text-center text-sm text-muted-foreground relative z-10">
-            <p>Demo Admin: admin@furniture.com / admin123</p>
+            <p>Admin: satyasainalam@gmail.com / @satya1711</p>
           </div>
         </div>
       </main>
