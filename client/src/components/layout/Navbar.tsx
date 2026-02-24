@@ -1,26 +1,19 @@
 import { Link, useLocation } from "wouter";
-import { ShoppingCart, Menu, X, User as UserIcon } from "lucide-react";
+import { Menu, X, User as UserIcon } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
-import { useAuthStore, useCartStore } from "@/lib/store";
-import {
-  Sheet,
-  SheetContent,
-  SheetHeader,
-  SheetTitle,
-  SheetTrigger,
-} from "@/components/ui/sheet";
-import { formatPrice } from "@/lib/utils";
+import { useAuthStore } from "@/lib/store";
 
 export function Navbar() {
   const [location] = useLocation();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const { user, logout } = useAuthStore();
-  const { items, removeItem, updateQuantity, totalPrice, totalItems } = useCartStore();
 
   const navLinks = [
     { name: "Home", href: "/" },
     { name: "Products", href: "/products" },
+    { name: "About Us", href: "/about" },
+    { name: "FAQ", href: "/faq" },
     { name: "Contact", href: "/contact" },
   ];
 
@@ -56,69 +49,6 @@ export function Navbar() {
         {/* Actions */}
         <div className="flex items-center gap-4">
           
-          {/* Cart Drawer */}
-          <Sheet>
-            <SheetTrigger asChild>
-              <Button variant="ghost" size="icon" className="relative">
-                <ShoppingCart className="w-5 h-5" />
-                {totalItems > 0 && (
-                  <span className="absolute top-1 right-1 flex h-4 w-4 items-center justify-center rounded-full bg-primary text-[10px] font-bold text-primary-foreground">
-                    {totalItems}
-                  </span>
-                )}
-              </Button>
-            </SheetTrigger>
-            <SheetContent className="w-full sm:max-w-md flex flex-col">
-              <SheetHeader>
-                <SheetTitle className="font-display text-2xl">Your Cart</SheetTitle>
-              </SheetHeader>
-              
-              <div className="flex-1 overflow-y-auto py-6 flex flex-col gap-6">
-                {items.length === 0 ? (
-                  <div className="flex flex-col items-center justify-center h-full text-muted-foreground">
-                    <ShoppingCart className="w-12 h-12 mb-4 opacity-20" />
-                    <p>Your cart is empty</p>
-                  </div>
-                ) : (
-                  items.map((item) => (
-                    <div key={item.id} className="flex gap-4 border-b border-border/50 pb-4">
-                      <div className="h-20 w-20 rounded-md overflow-hidden bg-muted">
-                        <img src={item.image} alt={item.name} className="h-full w-full object-cover" />
-                      </div>
-                      <div className="flex-1 flex flex-col justify-between">
-                        <div>
-                          <h4 className="font-semibold text-foreground">{item.name}</h4>
-                          <p className="text-sm text-muted-foreground">{formatPrice(item.price)}</p>
-                        </div>
-                        <div className="flex items-center gap-2 mt-2">
-                          <button onClick={() => updateQuantity(item.id, item.quantity - 1)} className="w-6 h-6 flex items-center justify-center rounded border bg-background hover:bg-muted">-</button>
-                          <span className="text-sm w-4 text-center">{item.quantity}</span>
-                          <button onClick={() => updateQuantity(item.id, item.quantity + 1)} className="w-6 h-6 flex items-center justify-center rounded border bg-background hover:bg-muted">+</button>
-                        </div>
-                      </div>
-                      <button 
-                        onClick={() => removeItem(item.id)}
-                        className="text-muted-foreground hover:text-destructive transition-colors h-fit"
-                      >
-                        <X className="w-4 h-4" />
-                      </button>
-                    </div>
-                  ))
-                )}
-              </div>
-
-              {items.length > 0 && (
-                <div className="border-t pt-6 pb-2">
-                  <div className="flex justify-between font-semibold text-lg mb-6">
-                    <span>Total</span>
-                    <span>{formatPrice(totalPrice)}</span>
-                  </div>
-                  <Button className="w-full h-12 text-base">Checkout</Button>
-                </div>
-              )}
-            </SheetContent>
-          </Sheet>
-
           {/* User / Auth */}
           {user ? (
             <Button variant="ghost" size="sm" onClick={() => logout()} className="hidden md:flex">

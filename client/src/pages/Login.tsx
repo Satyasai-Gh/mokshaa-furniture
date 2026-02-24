@@ -75,7 +75,7 @@ export default function Login() {
           </form>
           
           <div className="mt-8 text-center text-sm text-muted-foreground relative z-10">
-            <p>Admin: satyasainalam@gmail.com / @satya1711</p>
+            <p>Admin: naniballa@gmail.com / nani3434</p>
           </div>
         </div>
       </main>

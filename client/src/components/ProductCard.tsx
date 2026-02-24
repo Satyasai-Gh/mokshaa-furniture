@@ -11,18 +11,6 @@ interface ProductCardProps {
 }
 
 export function ProductCard({ product }: ProductCardProps) {
-  const addItem = useCartStore((state) => state.addItem);
-  const { toast } = useToast();
-
-  const handleAddToCart = (e: React.MouseEvent) => {
-    e.preventDefault(); // Prevent link navigation
-    addItem(product);
-    toast({
-      title: "Added to Cart",
-      description: `${product.name} has been added to your cart.`,
-    });
-  };
-
   return (
     <Link href={`/products/${product.id}`} className="group block">
       <div className="bg-card rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-border/50 h-full flex flex-col group-hover:-translate-y-1">
@@ -59,10 +47,8 @@ export function ProductCard({ product }: ProductCardProps) {
               size="sm" 
               variant="secondary"
               className="rounded-full px-4 hover:bg-primary hover:text-white transition-colors"
-              onClick={handleAddToCart}
             >
-              <ShoppingCart className="w-4 h-4 mr-2" />
-              Add
+              View Details
             </Button>
           </div>
         </div>

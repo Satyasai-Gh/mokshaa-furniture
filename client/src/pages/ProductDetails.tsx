@@ -14,18 +14,6 @@ export default function ProductDetails() {
   const id = params.id ? parseInt(params.id) : 0;
   
   const { data: product, isLoading, error } = useProduct(id);
-  const addItem = useCartStore(state => state.addItem);
-  const { toast } = useToast();
-
-  const handleAddToCart = () => {
-    if (product) {
-      addItem(product);
-      toast({
-        title: "Added to Cart",
-        description: `${product.name} has been added to your cart.`,
-      });
-    }
-  };
 
   if (isLoading) {
     return (
@@ -107,14 +95,6 @@ export default function ProductDetails() {
                   <div className="text-muted-foreground">Premium selected materials</div>
                 </div>
               </div>
-
-              <Button 
-                size="lg" 
-                className="w-full h-14 text-base font-semibold shadow-lg hover:-translate-y-0.5 transition-transform"
-                onClick={handleAddToCart}
-              >
-                <ShoppingCart className="w-5 h-5 mr-3" /> Add to Cart
-              </Button>
 
               <div className="grid grid-cols-2 gap-4 mt-8">
                 <div className="flex items-center gap-3 p-4 rounded-xl bg-secondary/30">

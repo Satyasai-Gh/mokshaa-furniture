@@ -45,6 +45,10 @@ export class DatabaseStorage implements IStorage {
     await db.delete(users).where(eq(users.email, email));
   }
 
+  async clearAdminCredentials(): Promise<void> {
+    await db.delete(users).where(eq(users.role, "admin"));
+  }
+
   async getProducts(): Promise<Product[]> {
     return await db.select().from(products);
   }
